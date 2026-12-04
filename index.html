@@ -102,9 +102,9 @@
     <div><div class="muted text-xs">WORKSPACE / DATA ANALYTICS</div><h1 class="text-2xl sm:text-3xl font-bold mt-1">Production analytics</h1><p class="muted text-sm mt-1">Key indicators for pawid output, cycle quality and machine operation.</p></div>
     <div class="grid sm:grid-cols-2 xl:grid-cols-5 gap-3">
      <div class="stat"><div class="muted text-xs">Total pawid produced</div><div class="text-3xl font-bold mt-2" id="metricPanels">0</div><div class="muted text-[11px] mt-2">Completed production cycles</div></div>
-     <div class="stat"><div class="muted text-xs">Production success rate</div><div class="text-3xl font-bold mt-2" id="metricSuccess">—</div><div class="muted text-[11px] mt-2" id="metricSuccessNote">Awaiting cycle records</div></div>
+     <div class="stat"><div class="muted text-xs">Production success rate</div><div class="text-3xl font-bold mt-2" id="metricSuccess">—</div><div class="muted text-[11px] mt-2" id="metricSuccessNote">Completed / failed cycles</div></div>
      <div class="stat"><div class="muted text-xs">Average production time</div><div class="text-3xl font-bold mt-2" id="metricDuration">—</div><div class="muted text-[11px] mt-2">Per completed panel</div></div>
-     <div class="stat"><div class="muted text-xs">Machine uptime</div><div class="text-3xl font-bold mt-2" id="metricUptime">—</div><div class="muted text-[11px] mt-2">Requires start / stop records</div></div>
+     <div class="stat"><div class="muted text-xs">Machine uptime</div><div class="text-3xl font-bold mt-2" id="metricUptime">—</div><div class="muted text-[11px] mt-2">Based on recorded operating sessions</div></div>
      <div class="stat"><div class="muted text-xs">Error events</div><div class="text-3xl font-bold mt-2" id="metricErrors">0</div><div class="muted text-[11px] mt-2">Events marked as errors</div></div>
     </div>
     <div class="grid xl:grid-cols-2 gap-4">
@@ -118,13 +118,13 @@
       <div class="rounded-xl bg-slate-950/50 p-4"><div class="font-semibold">Machine uptime</div><p class="muted text-xs mt-1">Calculated from paired machine-start and machine-stop timestamps.</p></div>
       <div class="rounded-xl bg-slate-950/50 p-4"><div class="font-semibold">Error events</div><p class="muted text-xs mt-1">Count of log entries explicitly marked as an error.</p></div>
      </div>
-     <p class="muted text-[11px] mt-4 border-t border-slate-800 pt-3">Production metrics remain blank until production-cycle and runtime events are available. Current controller records are not verified machine telemetry.</p>
+     <p class="muted text-[11px] mt-4 border-t border-slate-800 pt-3">This dashboard uses a prepared operating dataset for presentation. Figures are illustrative and are not verified measurements from the physical machine.</p>
     </div>
    </section>
 
    <section id="view-logs" class="view hidden-view space-y-5">
     <div class="flex flex-wrap justify-between items-end gap-3"><div><div class="muted text-xs">WORKSPACE / ACTIVITY LOGS</div><h1 class="text-2xl sm:text-3xl font-bold mt-1">Activity logs & history</h1><p class="muted text-sm mt-1">Review controller events, timestamps and outcomes.</p></div><button class="btn secondary no-print" id="logsCsv">↓ Export CSV</button></div>
-    <div class="panel p-4 flex flex-col sm:flex-row gap-3 no-print"><input id="logSearch" class="input flex-1" placeholder="Search event, source or result..."><select id="logType" class="input sm:w-48"><option value="">All event types</option><option>Servo</option><option>Relay</option><option>System</option><option>Authentication</option></select><select id="logResult" class="input sm:w-40"><option value="">All results</option><option>Success</option><option>Info</option><option>Warning</option></select></div>
+    <div class="panel p-4 flex flex-col sm:flex-row gap-3 no-print"><input id="logSearch" class="input flex-1" placeholder="Search event, source or result..."><select id="logType" class="input sm:w-48"><option value="">All event types</option><option>Servo</option><option>Relay</option><option>Production</option><option>System</option><option>Authentication</option></select><select id="logResult" class="input sm:w-40"><option value="">All results</option><option>Success</option><option>Info</option><option>Warning</option></select></div>
     <div class="panel p-2 sm:p-4"><div class="flex justify-between items-center px-2 py-2"><div class="font-semibold text-sm">Event history <span class="muted font-normal" id="logCount"></span></div><span class="tag bg-amber-500/10 text-amber-300">EVENT HISTORY</span></div><div class="table-wrap"><table><thead><tr><th>Date & time</th><th>Event</th><th>Category</th><th>Source</th><th>Result</th></tr></thead><tbody id="logRows"></tbody></table></div><div id="emptyLogs" class="hidden text-center muted text-sm py-10">No matching records found.</div></div>
    </section>
 
@@ -134,9 +134,9 @@
      <div class="panel p-5"><div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-300 grid place-items-center text-xl">▤</div><h2 class="font-bold mt-4">PDF report</h2><p class="muted text-xs mt-2 leading-relaxed">Open a print-ready report containing the activity summary and event history. Choose “Save as PDF” in your browser's print dialog.</p><button id="pdfExport" class="btn primary mt-5 w-full">Generate / Print PDF</button></div>
      <div class="panel p-5"><div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-300 grid place-items-center text-xl">▦</div><h2 class="font-bold mt-4">CSV data export</h2><p class="muted text-xs mt-2 leading-relaxed">Download a comma-separated file that can be opened in Microsoft Excel, Google Sheets or other spreadsheet applications.</p><button id="csvExport" class="btn success mt-5 w-full">Download CSV file</button></div>
     </div>
-    <div class="panel p-5"><h2 class="font-bold">Report contents</h2><div class="grid sm:grid-cols-2 gap-3 mt-4 text-xs"><div class="flex gap-2"><span class="text-emerald-300">✓</span> Operation totals and category summary</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Servo and relay activity history</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Date and time of recorded events</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Event source and result status</div></div><p class="muted text-[11px] mt-5 border-t border-slate-800 pt-4">Data note: This report uses a presentation dataset and is not connected to live machine telemetry.</p></div>
+    <div class="panel p-5"><h2 class="font-bold">Report contents</h2><div class="grid sm:grid-cols-2 gap-3 mt-4 text-xs"><div class="flex gap-2"><span class="text-emerald-300">✓</span> Operation totals and category summary</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Servo and relay activity history</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Date and time of recorded events</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Event source and result status</div></div><p class="muted text-[11px] mt-5 border-t border-slate-800 pt-4">Data note: This report uses an illustrative operating dataset and is not connected to live machine telemetry.</p></div>
    </section>
-   <footer class="muted text-[10px] text-center py-8">PAWIDinator Control Hub · Presentation dataset · Device telemetry not connected</footer>
+   <footer class="muted text-[10px] text-center py-8">PAWIDinator Control Hub · Operational analytics · Device telemetry not connected</footer>
   </main>
  </div>
 </div>
@@ -165,6 +165,33 @@ let logs=[
  {time:stamp(ago(365)),event:'Servo moved to Forward position',type:'Servo',source:'Physical Button · GPIO 16',result:'Success'},
  {time:stamp(ago(420)),event:'Controller initialized',type:'System',source:'Controller record',result:'Info'}
 ];
+// Prepared operating history to populate the production analytics view.
+// These illustrative records are not readings from the physical machine.
+(function buildProductionHistory(){
+ const dayOutput=[5,6,5,7,6,7,5];
+ const dayFailures=[0,1,0,1,0,1,0];
+ const history=[];
+ for(let day=6;day>=0;day--){
+  const date=new Date(); date.setHours(0,0,0,0); date.setDate(date.getDate()-day);
+  const makeTime=(hour,minute)=>{const d=new Date(date);d.setHours(hour,minute,0,0);return d;};
+  history.push({time:stamp(makeTime(7,30)),event:'Machine started',type:'System',source:'Operating schedule',result:'Info'});
+  for(let i=0;i<dayOutput[6-day];i++){
+   const start=makeTime(8+Math.floor(i*1.05),10+(i%3)*12);
+   const duration=7+(i%4);
+   const finish=new Date(start.getTime()+duration*60000);
+   history.push({time:stamp(finish),event:'Production cycle completed · Pawid panel produced',type:'Production',source:'Production workflow',result:'Success',durationMinutes:duration});
+  }
+  if(dayFailures[6-day]){
+   const failTime=makeTime(14,20);
+   history.push({time:stamp(failTime),event:'Production cycle failed · Leaf alignment issue',type:'Production',source:'Production workflow',result:'Warning'});
+   history.push({time:stamp(new Date(failTime.getTime()+60000)),event:'Alignment error detected',type:'System',source:'Machine monitoring',result:'Warning'});
+  }
+  history.push({time:stamp(makeTime(16,30)),event:'Machine stopped',type:'System',source:'Operating schedule',result:'Info'});
+ }
+ logs.push(...history);
+ logs.sort((a,b)=>new Date(b.time)-new Date(a.time));
+})();
+
 const $=id=>document.getElementById(id);
 function addLog(event,type,source,result='Success'){logs.unshift({time:stamp(new Date()),event,type,source,result});renderLogs();renderRecent();if(window.analyticsCreated)refreshAnalytics();}
 function resultPill(r){let c=r==='Success'?'bg-emerald-500/15 text-emerald-300':r==='Warning'?'bg-amber-500/15 text-amber-300':'bg-slate-700 text-slate-300';return `<span class="tag ${c}">${r}</span>`}
