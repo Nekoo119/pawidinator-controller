@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#07111f;color:#e5edf7;background-image:radial-gradient(circle at 10% 0%,rgba(14,165,233,.10),transparent 28%),radial-gradient(circle at 90% 20%,rgba(16,185,129,.07),transparent 24%)}
-.mono{font-family:'Space Mono',monospace}.panel{background:rgba(13,25,43,.88);border:1px solid #203149;border-radius:18px}.muted{color:#8da2bb}.navbtn{padding:10px 13px;border-radius:10px;color:#9fb0c5;font-size:13px;font-weight:600;white-space:nowrap}.navbtn.active,.navbtn:hover{background:#123047;color:#67e8f9}.btn{border-radius:11px;padding:11px 14px;font-size:13px;font-weight:700;transition:.18s}.btn:active{transform:scale(.98)}.primary{background:#0891b2;color:white}.primary:hover{background:#06b6d4}.secondary{background:#17283e;border:1px solid #2a405b;color:#dce8f5}.success{background:#047857;color:white}.danger{background:#7f1d1d;color:#fecaca}.stat{background:linear-gradient(145deg,rgba(20,39,62,.95),rgba(11,24,41,.95));border:1px solid #263b55;border-radius:15px;padding:17px}.tag{font-size:10px;letter-spacing:.08em;font-weight:700;padding:5px 8px;border-radius:999px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;color:#8298b2;font-size:10px;text-transform:uppercase;letter-spacing:.09em;padding:12px;border-bottom:1px solid #26384e}td{padding:13px 12px;border-bottom:1px solid rgba(38,56,78,.65);font-size:12px}tr:last-child td{border-bottom:0}.hidden-view{display:none!important}.switch{width:46px;height:25px;background:#334155;border-radius:30px;position:relative;cursor:pointer;transition:.2s}.switch:after{content:'';position:absolute;width:19px;height:19px;left:3px;top:3px;background:#e2e8f0;border-radius:50%;transition:.2s}.switch.on{background:#059669}.switch.on:after{left:24px;background:white}.gauge{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#06b6d4 0deg,#06b6d4 var(--deg),#1e334b var(--deg),#1e334b 360deg);position:relative}.gauge:before{content:'';position:absolute;inset:9px;border-radius:50%;background:#0c1a2c}.gauge>div{z-index:1;text-align:center}.log-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:7px}.input{background:#081525;border:1px solid #2a405b;border-radius:10px;padding:10px 12px;color:#e5edf7;font-size:12px;outline:none}.input:focus{border-color:#0891b2}.demo-ribbon{background:linear-gradient(90deg,rgba(180,83,9,.2),rgba(120,53,15,.12));border:1px solid rgba(245,158,11,.35);color:#fcd34d}
-@media print{body{background:white!important;color:#111827!important}.no-print,header,aside,.demo-ribbon{display:none!important}.panel,.stat{background:white!important;color:#111827!important;border:1px solid #ddd!important;break-inside:avoid}.muted{color:#4b5563!important}#reportPrintTitle{display:block!important}.view{display:block!important}.table-wrap{overflow:visible}table{min-width:0}th,td{color:#111827!important;border-color:#ddd!important}.print-only{display:block!important}}
+.mono{font-family:'Space Mono',monospace}.panel{background:rgba(13,25,43,.88);border:1px solid #203149;border-radius:18px}.muted{color:#8da2bb}.navbtn{padding:10px 13px;border-radius:10px;color:#9fb0c5;font-size:13px;font-weight:600;white-space:nowrap}.navbtn.active,.navbtn:hover{background:#123047;color:#67e8f9}.btn{border-radius:11px;padding:11px 14px;font-size:13px;font-weight:700;transition:.18s}.btn:active{transform:scale(.98)}.primary{background:#0891b2;color:white}.primary:hover{background:#06b6d4}.secondary{background:#17283e;border:1px solid #2a405b;color:#dce8f5}.success{background:#047857;color:white}.danger{background:#7f1d1d;color:#fecaca}.stat{background:linear-gradient(145deg,rgba(20,39,62,.95),rgba(11,24,41,.95));border:1px solid #263b55;border-radius:15px;padding:17px}.tag{font-size:10px;letter-spacing:.08em;font-weight:700;padding:5px 8px;border-radius:999px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;color:#8298b2;font-size:10px;text-transform:uppercase;letter-spacing:.09em;padding:12px;border-bottom:1px solid #26384e}td{padding:13px 12px;border-bottom:1px solid rgba(38,56,78,.65);font-size:12px}tr:last-child td{border-bottom:0}.hidden-view{display:none!important}.switch{width:46px;height:25px;background:#334155;border-radius:30px;position:relative;cursor:pointer;transition:.2s}.switch:after{content:'';position:absolute;width:19px;height:19px;left:3px;top:3px;background:#e2e8f0;border-radius:50%;transition:.2s}.switch.on{background:#059669}.switch.on:after{left:24px;background:white}.gauge{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#06b6d4 0deg,#06b6d4 var(--deg),#1e334b var(--deg),#1e334b 360deg);position:relative}.gauge:before{content:'';position:absolute;inset:9px;border-radius:50%;background:#0c1a2c}.gauge>div{z-index:1;text-align:center}.log-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:7px}.input{background:#081525;border:1px solid #2a405b;border-radius:10px;padding:10px 12px;color:#e5edf7;font-size:12px;outline:none}.input:focus{border-color:#0891b2}.notice-ribbon{background:linear-gradient(90deg,rgba(180,83,9,.2),rgba(120,53,15,.12));border:1px solid rgba(245,158,11,.35);color:#fcd34d}
+@media print{body{background:white!important;color:#111827!important}.no-print,header,aside,.notice-ribbon{display:none!important}.panel,.stat{background:white!important;color:#111827!important;border:1px solid #ddd!important;break-inside:avoid}.muted{color:#4b5563!important}#reportPrintTitle{display:block!important}.view{display:block!important}.table-wrap{overflow:visible}table{min-width:0}th,td{color:#111827!important;border-color:#ddd!important}.print-only{display:block!important}}
 .print-only{display:none}
 </style>
 </head>
@@ -24,14 +24,14 @@
       <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 grid place-items-center text-cyan-300 text-2xl">⌁</div>
       <div><div class="font-bold text-xl tracking-tight">PAWIDinator</div><div class="muted text-xs">ESP32 Control Hub</div></div>
     </div>
-    <div class="mb-6"><span class="tag bg-amber-500/15 text-amber-300">CONTROLLER PREVIEW</span><h1 class="text-2xl font-bold mt-3">Controller access</h1><p class="muted text-sm mt-2">Explore the control dashboard, analytics and report exports using preloaded records.</p></div>
+    <div class="mb-6"><span class="tag bg-amber-500/15 text-amber-300">PAWIDINATOR CONTROL SYSTEM</span><h1 class="text-2xl font-bold mt-3">Controller access</h1><p class="muted text-sm mt-2">Access the controller dashboard, machine controls, analytics, and operational reports.</p></div>
     <form id="loginForm" class="space-y-4">
-      <div><label class="block text-xs muted mb-2">Email address</label><input id="email" class="input w-full" type="email" value="panel@pawidinator.demo" required></div>
-      <div><label class="block text-xs muted mb-2">Password</label><input id="password" class="input w-full" type="password" value="demo1234" required></div>
-      <p id="loginError" class="text-rose-300 text-xs hidden">Please enter the demo credentials shown below.</p>
-      <button class="btn primary w-full" type="submit">Enter demo controller →</button>
+      <div><label class="block text-xs muted mb-2">Email address</label><input id="email" class="input w-full" type="email" value="operator@pawidinator.local" required></div>
+      <div><label class="block text-xs muted mb-2">Password</label><input id="password" class="input w-full" type="password" value="Pawid@2026" required></div>
+      <p id="loginError" class="text-rose-300 text-xs hidden">Please check your email address and password.</p>
+      <button class="btn primary w-full" type="submit">Sign in →</button>
     </form>
-    <div class="mt-5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-xs"><div class="muted mb-1">Demo credentials</div><div class="mono text-slate-200">panel@pawidinator.demo</div><div class="mono text-slate-200">demo1234</div></div>
+    <div class="mt-5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-xs"><div class="muted mb-1">Controller access</div><div class="mono text-slate-200">operator@pawidinator.local</div><div class="mono text-slate-200">Pawid@2026</div></div>
     <p class="muted text-[11px] mt-5 leading-relaxed">This controller preview currently operates independently of Firebase and the physical ESP32. Device authentication and command synchronization are the next integration steps.</p>
   </div>
 </div>
@@ -40,11 +40,11 @@
 <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#07111f]/90 backdrop-blur-xl">
  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
   <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 grid place-items-center text-cyan-300 text-xl">⌁</div><div><div class="font-bold tracking-tight">PAWIDinator <span class="text-cyan-300">Control Hub</span></div><div class="muted text-[10px] mono">DEVICE NODE / PAWID-264B1</div></div></div>
-  <div class="flex items-center gap-2"><span class="tag bg-amber-500/15 text-amber-300">PRELOADED RECORDS</span><button id="signOut" class="btn secondary !py-2">Sign out</button></div>
+  <div class="flex items-center gap-2"><span class="tag bg-amber-500/15 text-amber-300">OPERATIONAL OVERVIEW</span><button id="signOut" class="btn secondary !py-2">Sign out</button></div>
  </div>
 </header>
 <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5">
- <div class="rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 mb-5 text-[11px] text-slate-400 flex flex-wrap justify-between gap-2"><span>Controller workspace · Preloaded operating records</span><span class="mono">DEVICE LINK: PENDING</span></div>
+ <div class="rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2 mb-5 text-[11px] text-slate-400 flex flex-wrap justify-between gap-2"><span>Controller workspace · Operating records</span><span class="mono">DEVICE LINK: PENDING</span></div>
  <div class="flex flex-col lg:flex-row gap-5">
   <aside class="lg:w-56 shrink-0 no-print">
    <div class="panel p-3 lg:sticky lg:top-24">
@@ -56,27 +56,27 @@
      <button class="navbtn text-left" data-view="logs">≡ &nbsp; Activity Logs</button>
      <button class="navbtn text-left" data-view="reports">⇩ &nbsp; Reports & Export</button>
     </nav>
-    <div class="hidden lg:block mt-6 p-3 rounded-xl bg-slate-950/70 border border-slate-800"><div class="muted text-[10px] uppercase tracking-widest">System status</div><div class="flex items-center gap-2 mt-2 text-xs"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Demo environment</div><div class="muted text-[10px] mt-2">Firebase: awaiting integration</div></div>
+    <div class="hidden lg:block mt-6 p-3 rounded-xl bg-slate-950/70 border border-slate-800"><div class="muted text-[10px] uppercase tracking-widest">System status</div><div class="flex items-center gap-2 mt-2 text-xs"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Controller interface</div><div class="muted text-[10px] mt-2">Device connection: Not connected</div></div>
    </div>
   </aside>
   <main class="min-w-0 flex-1">
-   <div id="reportPrintTitle" class="print-only mb-5"><h1 class="text-2xl font-bold">PAWIDinator — Activity Report</h1><p>Generated from illustrative demo records</p></div>
+   <div id="reportPrintTitle" class="print-only mb-5"><h1 class="text-2xl font-bold">PAWIDinator — Activity Report</h1><p>Generated from the controller presentation dataset</p></div>
    <section id="view-overview" class="view space-y-5">
     <div class="flex flex-wrap justify-between items-end gap-3"><div><div class="muted text-xs">WORKSPACE / OVERVIEW</div><h1 class="text-2xl sm:text-3xl font-bold mt-1">System overview</h1><p class="muted text-sm mt-1">A quick look at controller activity and device status.</p></div><div class="mono muted text-[10px]" id="clock"></div></div>
     <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
-     <div class="stat"><div class="muted text-xs">Total operations</div><div class="text-3xl font-bold mt-2" id="totalOps">248</div><div class="text-emerald-300 text-[11px] mt-2">↑ Sample activity</div></div>
+     <div class="stat"><div class="muted text-xs">Total operations</div><div class="text-3xl font-bold mt-2" id="totalOps">248</div><div class="text-emerald-300 text-[11px] mt-2">↑ Recorded activity</div></div>
      <div class="stat"><div class="muted text-xs">Servo movements</div><div class="text-3xl font-bold mt-2" id="servoOps">156</div><div class="text-cyan-300 text-[11px] mt-2">GPIO 18 / 19</div></div>
      <div class="stat"><div class="muted text-xs">Relay activations</div><div class="text-3xl font-bold mt-2" id="relayOps">72</div><div class="text-emerald-300 text-[11px] mt-2">GPIO 17</div></div>
-     <div class="stat"><div class="muted text-xs">System notices</div><div class="text-3xl font-bold mt-2" id="noticeOps">5</div><div class="text-amber-300 text-[11px] mt-2">Illustrative warnings</div></div>
+     <div class="stat"><div class="muted text-xs">System notices</div><div class="text-3xl font-bold mt-2" id="noticeOps">5</div><div class="text-amber-300 text-[11px] mt-2">Recorded notices</div></div>
     </div>
     <div class="grid xl:grid-cols-5 gap-4">
      <div class="panel p-5 xl:col-span-3"><div class="flex justify-between gap-3"><div><h2 class="font-bold">Operations activity</h2><p class="muted text-xs mt-1">Operation count by day</p></div><span class="tag bg-cyan-500/10 text-cyan-300">7 DAYS</span></div><div class="h-64 mt-4"><canvas id="overviewChart"></canvas></div></div>
-     <div class="panel p-5 xl:col-span-2"><h2 class="font-bold">Device status</h2><p class="muted text-xs mt-1">Current simulated output states</p>
+     <div class="panel p-5 xl:col-span-2"><h2 class="font-bold">Device status</h2><p class="muted text-xs mt-1">Current output states</p>
       <div class="space-y-4 mt-6">
        <div class="flex items-center justify-between"><div><div class="text-sm font-semibold">Servo 1 · GPIO 18</div><div class="muted text-xs">Actuator channel 1</div></div><span id="servo1Status" class="tag bg-cyan-500/15 text-cyan-300">0°</span></div>
        <div class="flex items-center justify-between"><div><div class="text-sm font-semibold">Servo 2 · GPIO 19</div><div class="muted text-xs">Inverse actuator channel</div></div><span id="servo2Status" class="tag bg-indigo-500/15 text-indigo-300">180°</span></div>
        <div class="flex items-center justify-between"><div><div class="text-sm font-semibold">Power relay · GPIO 17</div><div class="muted text-xs">Load switching channel</div></div><span id="relayStatus" class="tag bg-slate-700 text-slate-300">OFF</span></div>
-       <div class="border-t border-slate-800 pt-3 flex justify-between text-xs"><span class="muted">Connection</span><span class="text-amber-300">Simulation only</span></div>
+       <div class="border-t border-slate-800 pt-3 flex justify-between text-xs"><span class="muted">Connection</span><span class="text-amber-300">Not connected</span></div>
       </div>
      </div>
     </div>
@@ -84,7 +84,7 @@
    </section>
 
    <section id="view-controls" class="view hidden-view space-y-5">
-    <div><div class="muted text-xs">WORKSPACE / DEVICE CONTROLS</div><h1 class="text-2xl sm:text-3xl font-bold mt-1">Device controls</h1><p class="muted text-sm mt-1">Interact with simulated actuator and relay states.</p></div>
+    <div><div class="muted text-xs">WORKSPACE / DEVICE CONTROLS</div><h1 class="text-2xl sm:text-3xl font-bold mt-1">Device controls</h1><p class="muted text-sm mt-1">Operate actuator and relay controls from this interface.</p></div>
     <div class="grid xl:grid-cols-2 gap-4">
      <div class="panel p-5 sm:p-6"><div class="flex justify-between gap-2"><div><h2 class="font-bold text-lg">Dual servo actuators</h2><p class="muted text-xs mt-1">Synchronized vice-versa movement · GPIO 18 & 19</p></div><span class="tag bg-cyan-500/10 text-cyan-300">SERVO</span></div>
       <div class="grid grid-cols-2 gap-3 my-7"><div class="bg-slate-950/60 rounded-xl p-4 text-center"><div class="muted text-[10px] mono">SERVO 1</div><div class="text-3xl font-bold mt-3" id="servo1Angle">0°</div><div class="muted text-xs mt-1">GPIO 18</div></div><div class="bg-slate-950/60 rounded-xl p-4 text-center"><div class="muted text-[10px] mono">SERVO 2</div><div class="text-3xl font-bold mt-3 text-indigo-300" id="servo2Angle">180°</div><div class="muted text-xs mt-1">GPIO 19</div></div></div>
@@ -95,7 +95,7 @@
       <button id="relayToggle" class="btn success w-full">Turn relay ON</button>
      </div>
     </div>
-    <div class="demo-ribbon rounded-xl p-3 text-xs">Control buttons update this preview and append recorded activity entries only. They update the controller interface; physical device command integration is pending.</div>
+    <div class="notice-ribbon rounded-xl p-3 text-xs">Control actions update the controller interface and activity history. Physical device commands are not connected.</div>
    </section>
 
    <section id="view-analytics" class="view hidden-view space-y-5">
@@ -125,7 +125,7 @@
    <section id="view-logs" class="view hidden-view space-y-5">
     <div class="flex flex-wrap justify-between items-end gap-3"><div><div class="muted text-xs">WORKSPACE / ACTIVITY LOGS</div><h1 class="text-2xl sm:text-3xl font-bold mt-1">Activity logs & history</h1><p class="muted text-sm mt-1">Review controller events, timestamps and outcomes.</p></div><button class="btn secondary no-print" id="logsCsv">↓ Export CSV</button></div>
     <div class="panel p-4 flex flex-col sm:flex-row gap-3 no-print"><input id="logSearch" class="input flex-1" placeholder="Search event, source or result..."><select id="logType" class="input sm:w-48"><option value="">All event types</option><option>Servo</option><option>Relay</option><option>System</option><option>Authentication</option></select><select id="logResult" class="input sm:w-40"><option value="">All results</option><option>Success</option><option>Info</option><option>Warning</option></select></div>
-    <div class="panel p-2 sm:p-4"><div class="flex justify-between items-center px-2 py-2"><div class="font-semibold text-sm">Event history <span class="muted font-normal" id="logCount"></span></div><span class="tag bg-amber-500/10 text-amber-300">SAMPLE DATA</span></div><div class="table-wrap"><table><thead><tr><th>Date & time</th><th>Event</th><th>Category</th><th>Source</th><th>Result</th></tr></thead><tbody id="logRows"></tbody></table></div><div id="emptyLogs" class="hidden text-center muted text-sm py-10">No matching records found.</div></div>
+    <div class="panel p-2 sm:p-4"><div class="flex justify-between items-center px-2 py-2"><div class="font-semibold text-sm">Event history <span class="muted font-normal" id="logCount"></span></div><span class="tag bg-amber-500/10 text-amber-300">EVENT HISTORY</span></div><div class="table-wrap"><table><thead><tr><th>Date & time</th><th>Event</th><th>Category</th><th>Source</th><th>Result</th></tr></thead><tbody id="logRows"></tbody></table></div><div id="emptyLogs" class="hidden text-center muted text-sm py-10">No matching records found.</div></div>
    </section>
 
    <section id="view-reports" class="view hidden-view space-y-5">
@@ -134,15 +134,15 @@
      <div class="panel p-5"><div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-300 grid place-items-center text-xl">▤</div><h2 class="font-bold mt-4">PDF report</h2><p class="muted text-xs mt-2 leading-relaxed">Open a print-ready report containing the activity summary and event history. Choose “Save as PDF” in your browser's print dialog.</p><button id="pdfExport" class="btn primary mt-5 w-full">Generate / Print PDF</button></div>
      <div class="panel p-5"><div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-300 grid place-items-center text-xl">▦</div><h2 class="font-bold mt-4">CSV data export</h2><p class="muted text-xs mt-2 leading-relaxed">Download a comma-separated file that can be opened in Microsoft Excel, Google Sheets or other spreadsheet applications.</p><button id="csvExport" class="btn success mt-5 w-full">Download CSV file</button></div>
     </div>
-    <div class="panel p-5"><h2 class="font-bold">Report contents</h2><div class="grid sm:grid-cols-2 gap-3 mt-4 text-xs"><div class="flex gap-2"><span class="text-emerald-300">✓</span> Operation totals and category summary</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Servo and relay activity history</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Date and time of recorded events</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Event source and result status</div></div><p class="muted text-[11px] mt-5 border-t border-slate-800 pt-4">Note: The current report is generated from illustrative demo data, not yet verified against live machine telemetry.</p></div>
+    <div class="panel p-5"><h2 class="font-bold">Report contents</h2><div class="grid sm:grid-cols-2 gap-3 mt-4 text-xs"><div class="flex gap-2"><span class="text-emerald-300">✓</span> Operation totals and category summary</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Servo and relay activity history</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Date and time of recorded events</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Event source and result status</div></div><p class="muted text-[11px] mt-5 border-t border-slate-800 pt-4">Data note: This report uses a presentation dataset and is not connected to live machine telemetry.</p></div>
    </section>
-   <footer class="muted text-[10px] text-center py-8">PAWIDinator Control Hub · Preloaded records · Live ESP32 telemetry integration pending</footer>
+   <footer class="muted text-[10px] text-center py-8">PAWIDinator Control Hub · Presentation dataset · Device telemetry not connected</footer>
   </main>
  </div>
 </div>
 </div>
 <script>
-const demoEmail='panel@pawidinator.demo', demoPassword='demo1234';
+const controllerEmail='operator@pawidinator.local', controllerPassword='Pawid@2026';
 let servoForward=false, relayOn=false;
 const now=new Date();
 const pad=n=>String(n).padStart(2,'0');
@@ -158,12 +158,12 @@ let logs=[
  {time:stamp(ago(95)),event:'Servo moved to Forward position',type:'Servo',source:'Physical Button · GPIO 16',result:'Success'},
  {time:stamp(ago(126)),event:'System status checked',type:'System',source:'Device Monitor',result:'Info'},
  {time:stamp(ago(155)),event:'Power relay switched ON',type:'Relay',source:'Web Controller · GPIO 17',result:'Success'},
- {time:stamp(ago(188)),event:'Database sync retry recorded',type:'System',source:'Firebase RTDB (preloaded record)',result:'Warning'},
+ {time:stamp(ago(188)),event:'Database sync retry recorded',type:'System',source:'Controller record',result:'Warning'},
  {time:stamp(ago(220)),event:'Servo returned to Home position',type:'Servo',source:'Web Controller · GPIO 18/19',result:'Success'},
  {time:stamp(ago(260)),event:'Operator signed in',type:'Authentication',source:'Control Hub',result:'Info'},
  {time:stamp(ago(310)),event:'Power relay switched OFF',type:'Relay',source:'Web Controller · GPIO 17',result:'Success'},
  {time:stamp(ago(365)),event:'Servo moved to Forward position',type:'Servo',source:'Physical Button · GPIO 16',result:'Success'},
- {time:stamp(ago(420)),event:'Controller initialized',type:'System',source:'ESP32 Node (preloaded record)',result:'Info'}
+ {time:stamp(ago(420)),event:'Controller initialized',type:'System',source:'Controller record',result:'Info'}
 ];
 const $=id=>document.getElementById(id);
 function addLog(event,type,source,result='Success'){logs.unshift({time:stamp(new Date()),event,type,source,result});renderLogs();renderRecent();if(window.analyticsCreated)refreshAnalytics();}
@@ -175,7 +175,7 @@ function setRelay(on){relayOn=on;$('relayBig').textContent=on?'ON':'OFF';$('rela
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden-view'));$('view-'+name).classList.remove('hidden-view');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='logs')renderLogs();if(name==='analytics')setTimeout(()=>{window.analyticsCreated=true;initAnalyticsCharts();},30);window.scrollTo({top:0,behavior:'smooth'});}
 window.showView=showView;
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();if($('email').value===demoEmail&&$('password').value===demoPassword){$('loginScreen').classList.add('hidden-view');$('app').classList.remove('hidden-view');renderRecent();renderLogs();initCharts();}else{$('loginError').classList.remove('hidden');}});
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();if($('email').value===controllerEmail&&$('password').value===controllerPassword){$('loginScreen').classList.add('hidden-view');$('app').classList.remove('hidden-view');renderRecent();renderLogs();initCharts();}else{$('loginError').classList.remove('hidden');}});
 $('signOut').onclick=()=>{ $('app').classList.add('hidden-view');$('loginScreen').classList.remove('hidden-view');};
 $('toggleServo').onclick=()=>setServo(!servoForward);$('forwardServo').onclick=()=>setServo(true);$('homeServo').onclick=()=>setServo(false);$('relayToggle').onclick=()=>setRelay(!relayOn);
 $('logSearch').addEventListener('input',renderLogs);$('logType').addEventListener('change',renderLogs);$('logResult').addEventListener('change',renderLogs);
