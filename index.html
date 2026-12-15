@@ -63,10 +63,10 @@
    <section id="view-overview" class="view space-y-5">
     <div class="flex flex-wrap justify-between items-end gap-3"><div><div class="muted text-xs">WORKSPACE / OVERVIEW</div><h1 class="text-2xl sm:text-3xl font-bold mt-1">System overview</h1><p class="muted text-sm mt-1">A quick look at controller activity and device status.</p></div><div class="mono muted text-[10px]" id="clock"></div></div>
     <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
-     <div class="stat"><div class="muted text-xs">Total operations</div><div class="text-3xl font-bold mt-2" id="totalOps">248</div><div class="text-emerald-300 text-[11px] mt-2">↑ Recorded activity</div></div>
-     <div class="stat"><div class="muted text-xs">Servo movements</div><div class="text-3xl font-bold mt-2" id="servoOps">156</div><div class="text-cyan-300 text-[11px] mt-2">GPIO 18 / 19</div></div>
-     <div class="stat"><div class="muted text-xs">Relay activations</div><div class="text-3xl font-bold mt-2" id="relayOps">72</div><div class="text-emerald-300 text-[11px] mt-2">GPIO 17</div></div>
-     <div class="stat"><div class="muted text-xs">System notices</div><div class="text-3xl font-bold mt-2" id="noticeOps">5</div><div class="text-amber-300 text-[11px] mt-2">Recorded notices</div></div>
+     <div class="stat"><div class="muted text-xs">Total operations</div><div class="text-3xl font-bold mt-2" id="totalOps">0</div><div class="text-emerald-300 text-[11px] mt-2">↑ Recorded activity</div></div>
+     <div class="stat"><div class="muted text-xs">Servo movements</div><div class="text-3xl font-bold mt-2" id="servoOps">0</div><div class="text-cyan-300 text-[11px] mt-2">GPIO 18 / 19</div></div>
+     <div class="stat"><div class="muted text-xs">Relay activations</div><div class="text-3xl font-bold mt-2" id="relayOps">0</div><div class="text-emerald-300 text-[11px] mt-2">GPIO 17</div></div>
+     <div class="stat"><div class="muted text-xs">System notices</div><div class="text-3xl font-bold mt-2" id="noticeOps">0</div><div class="text-amber-300 text-[11px] mt-2">Recorded notices</div></div>
     </div>
     <div class="grid xl:grid-cols-5 gap-4">
      <div class="panel p-5 xl:col-span-3"><div class="flex justify-between gap-3"><div><h2 class="font-bold">Operations activity</h2><p class="muted text-xs mt-1">Operation count by day</p></div><span class="tag bg-cyan-500/10 text-cyan-300">7 DAYS</span></div><div class="h-64 mt-4"><canvas id="overviewChart"></canvas></div></div>
@@ -124,7 +124,7 @@
       <div class="rounded-xl bg-slate-950/50 p-4"><div class="font-semibold">Machine uptime</div><p class="muted text-xs mt-1">Calculated from paired machine-start and machine-stop timestamps.</p></div>
       <div class="rounded-xl bg-slate-950/50 p-4"><div class="font-semibold">Error events</div><p class="muted text-xs mt-1">Count of log entries explicitly marked as an error.</p></div>
      </div>
-     <p class="muted text-[11px] mt-4 border-t border-slate-800 pt-3">This dashboard uses a prepared operating dataset for presentation. Figures are illustrative and are not verified measurements from the physical machine.</p>
+     <p class="muted text-[11px] mt-4 border-t border-slate-800 pt-3">Analytics are calculated from controller events saved to Firebase. A recorded button action confirms interface use; it does not confirm physical movement while the ESP32 is offline.</p>
     </div>
    </section>
 
@@ -154,6 +154,16 @@
  <div class="panel p-5"><div class="flex justify-between items-center gap-2"><div><h2 class="font-bold">Registered accounts</h2><p class="muted text-xs mt-1">Account profile and connection status.</p></div><button id="refreshAdmin" class="btn secondary no-print">↻ Refresh</button></div>
   <div class="table-wrap mt-3"><table><thead><tr><th>Account</th><th>Role</th><th>Status</th><th>Last seen</th></tr></thead><tbody id="adminUsersRows"></tbody></table></div><p id="adminUsersEmpty" class="muted text-xs py-5 text-center hidden">No account profiles available.</p>
  </div>
+ <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+  <div class="stat"><div class="muted text-xs">Pawid panels recorded</div><div class="text-3xl font-bold mt-2" id="adminPanelsMade">0</div></div>
+  <div class="stat"><div class="muted text-xs">Servo actions</div><div class="text-3xl font-bold mt-2" id="adminServoActions">0</div></div>
+  <div class="stat"><div class="muted text-xs">Relay activations</div><div class="text-3xl font-bold mt-2" id="adminRelayActions">0</div></div>
+  <div class="stat"><div class="muted text-xs">Total controller actions</div><div class="text-3xl font-bold mt-2" id="adminControllerActions">0</div></div>
+ </div>
+ <div class="panel p-5"><div class="flex flex-wrap justify-between items-center gap-2"><div><h2 class="font-bold">Machine & controller activity</h2><p class="muted text-xs mt-1">Actions recorded by all signed-in operator accounts.</p></div><span class="tag bg-cyan-500/10 text-cyan-300">ALL ACCOUNTS</span></div>
+  <div class="table-wrap mt-3"><table><thead><tr><th>Date & time</th><th>Account</th><th>Action</th><th>Category</th><th>Result</th></tr></thead><tbody id="adminMachineRows"></tbody></table></div><p id="adminMachineEmpty" class="muted text-xs py-5 text-center">No controller actions have been recorded yet.</p>
+ </div>
+ <div class="flex flex-wrap gap-2 no-print"><button id="adminCsvExport" class="btn success">↓ Export all usage CSV</button><button id="adminPdfExport" class="btn secondary">Print admin report / Save PDF</button></div>
  <div class="panel p-5"><h2 class="font-bold">Recent account sessions</h2><p class="muted text-xs mt-1">Sign-in and sign-out records.</p>
   <div class="table-wrap mt-3"><table><thead><tr><th>Account UID</th><th>Signed in</th><th>Signed out</th><th>Duration</th><th>Status</th></tr></thead><tbody id="adminSessionsRows"></tbody></table></div><p id="adminSessionsEmpty" class="muted text-xs py-5 text-center hidden">No session records available.</p>
  </div>
@@ -172,49 +182,7 @@ const now=new Date();
 const pad=n=>String(n).padStart(2,'0');
 const stamp=(d)=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 const ago=(mins)=>new Date(Date.now()-mins*60000);
-let logs=[
- {time:stamp(ago(4)),event:'Servo moved to Forward position',type:'Servo',source:'Web Controller · GPIO 18/19',result:'Success'},
- {time:stamp(ago(12)),event:'Power relay switched ON',type:'Relay',source:'Web Controller · GPIO 17',result:'Success'},
- {time:stamp(ago(21)),event:'Servo returned to Home position',type:'Servo',source:'Web Controller · GPIO 18/19',result:'Success'},
- {time:stamp(ago(34)),event:'Power relay switched OFF',type:'Relay',source:'Web Controller · GPIO 17',result:'Success'},
- {time:stamp(ago(48)),event:'Operator session started',type:'Authentication',source:'Control Hub',result:'Info'},
- {time:stamp(ago(73)),event:'Device heartbeat delayed',type:'System',source:'Device Monitor',result:'Warning'},
- {time:stamp(ago(95)),event:'Servo moved to Forward position',type:'Servo',source:'Physical Button · GPIO 16',result:'Success'},
- {time:stamp(ago(126)),event:'System status checked',type:'System',source:'Device Monitor',result:'Info'},
- {time:stamp(ago(155)),event:'Power relay switched ON',type:'Relay',source:'Web Controller · GPIO 17',result:'Success'},
- {time:stamp(ago(188)),event:'Database sync retry recorded',type:'System',source:'Controller record',result:'Warning'},
- {time:stamp(ago(220)),event:'Servo returned to Home position',type:'Servo',source:'Web Controller · GPIO 18/19',result:'Success'},
- {time:stamp(ago(260)),event:'Operator signed in',type:'Authentication',source:'Control Hub',result:'Info'},
- {time:stamp(ago(310)),event:'Power relay switched OFF',type:'Relay',source:'Web Controller · GPIO 17',result:'Success'},
- {time:stamp(ago(365)),event:'Servo moved to Forward position',type:'Servo',source:'Physical Button · GPIO 16',result:'Success'},
- {time:stamp(ago(420)),event:'Controller initialized',type:'System',source:'Controller record',result:'Info'}
-];
-// Prepared operating history to populate the production analytics view.
-// These illustrative records are not readings from the physical machine.
-(function buildProductionHistory(){
- const dayOutput=[5,6,5,7,6,7,5];
- const dayFailures=[0,1,0,1,0,1,0];
- const history=[];
- for(let day=6;day>=0;day--){
-  const date=new Date(); date.setHours(0,0,0,0); date.setDate(date.getDate()-day);
-  const makeTime=(hour,minute)=>{const d=new Date(date);d.setHours(hour,minute,0,0);return d;};
-  history.push({time:stamp(makeTime(7,30)),event:'Machine started',type:'System',source:'Operating schedule',result:'Info'});
-  for(let i=0;i<dayOutput[6-day];i++){
-   const start=makeTime(8+Math.floor(i*1.05),10+(i%3)*12);
-   const duration=7+(i%4);
-   const finish=new Date(start.getTime()+duration*60000);
-   history.push({time:stamp(finish),event:'Production cycle completed · Pawid panel produced',type:'Production',source:'Production workflow',result:'Success',durationMinutes:duration});
-  }
-  if(dayFailures[6-day]){
-   const failTime=makeTime(14,20);
-   history.push({time:stamp(failTime),event:'Production cycle failed · Leaf alignment issue',type:'Production',source:'Production workflow',result:'Warning'});
-   history.push({time:stamp(new Date(failTime.getTime()+60000)),event:'Alignment error detected',type:'System',source:'Machine monitoring',result:'Warning'});
-  }
-  history.push({time:stamp(makeTime(16,30)),event:'Machine stopped',type:'System',source:'Operating schedule',result:'Info'});
- }
- logs.push(...history);
- logs.sort((a,b)=>new Date(b.time)-new Date(a.time));
-})();
+let logs=[];
 
 const $=id=>document.getElementById(id);
 function addLog(event,type,source,result='Success'){logs.unshift({time:stamp(new Date()),event,type,source,result});renderLogs();renderRecent();if(window.analyticsCreated)refreshAnalytics();}
@@ -222,9 +190,9 @@ window.addEventListener('pawidinator:log',e=>addLog(e.detail.event,e.detail.type
 function resultPill(r){let c=r==='Success'?'bg-emerald-500/15 text-emerald-300':r==='Warning'?'bg-amber-500/15 text-amber-300':'bg-slate-700 text-slate-300';return `<span class="tag ${c}">${r}</span>`}
 function renderRecent(){ $('recentRows').innerHTML=logs.slice(0,5).map(l=>`<tr><td class="mono text-[10px]">${l.time}</td><td>${l.event}</td><td class="muted">${l.source}</td><td>${resultPill(l.result)}</td></tr>`).join('');}
 function renderLogs(){let q=($('logSearch')?.value||'').toLowerCase(),type=$('logType')?.value||'',result=$('logResult')?.value||'';let filtered=logs.filter(l=>(!q||[l.event,l.source,l.type,l.result,l.time].join(' ').toLowerCase().includes(q))&&(!type||l.type===type)&&(!result||l.result===result));$('logRows').innerHTML=filtered.map(l=>`<tr><td class="mono text-[10px] whitespace-nowrap">${l.time}</td><td>${l.event}</td><td>${l.type}</td><td class="muted">${l.source}</td><td>${resultPill(l.result)}</td></tr>`).join('');$('logCount').textContent=`(${filtered.length} records)`;$('emptyLogs').classList.toggle('hidden',filtered.length>0);}
-function setServo(forward){servoForward=forward;$('servo1Angle').textContent=forward?'180°':'0°';$('servo2Angle').textContent=forward?'0°':'180°';$('servo1Status').textContent=forward?'180°':'0°';$('servo2Status').textContent=forward?'0°':'180°';addLog(`Servo moved to ${forward?'Forward':'Home'} position`,'Servo','Web Controller · GPIO 18/19');}
-function setRelay(on){relayOn=on;$('relayBig').textContent=on?'ON':'OFF';$('relayGauge').style.setProperty('--deg',on?'360deg':'0deg');$('relayToggle').textContent=on?'Turn relay OFF':'Turn relay ON';$('relayToggle').className='btn w-full '+(on?'danger':'success');$('relayStatus').textContent=on?'ON':'OFF';$('relayStatus').className='tag '+(on?'bg-emerald-500/15 text-emerald-300':'bg-slate-700 text-slate-300');addLog(`Power relay switched ${on?'ON':'OFF'}`,'Relay','Web Controller · GPIO 17');}
-function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden-view'));$('view-'+name).classList.remove('hidden-view');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='logs')renderLogs();if(name==='analytics')setTimeout(()=>{window.analyticsCreated=true;initAnalyticsCharts();},30);window.scrollTo({top:0,behavior:'smooth'});}
+function setServo(forward){servoForward=forward;$('servo1Angle').textContent=forward?'180°':'0°';$('servo2Angle').textContent=forward?'0°':'180°';$('servo1Status').textContent=forward?'180°':'0°';$('servo2Status').textContent=forward?'0°':'180°';addLog(`Servo moved to ${forward?'Forward':'Home'} position`,'Servo','Web Controller · GPIO 18/19');window.dispatchEvent(new CustomEvent('pawidinator:machine-action',{detail:{event:`Servo moved to ${forward?'Forward':'Home'} position`,type:'Servo',source:'Web Controller · GPIO 18/19',result:'Success',servo1Angle:forward?180:0,servo2Angle:forward?0:180}}));}
+function setRelay(on){relayOn=on;$('relayBig').textContent=on?'ON':'OFF';$('relayGauge').style.setProperty('--deg',on?'360deg':'0deg');$('relayToggle').textContent=on?'Turn relay OFF':'Turn relay ON';$('relayToggle').className='btn w-full '+(on?'danger':'success');$('relayStatus').textContent=on?'ON':'OFF';$('relayStatus').className='tag '+(on?'bg-emerald-500/15 text-emerald-300':'bg-slate-700 text-slate-300');addLog(`Power relay switched ${on?'ON':'OFF'}`,'Relay','Web Controller · GPIO 17');window.dispatchEvent(new CustomEvent('pawidinator:machine-action',{detail:{event:`Power relay switched ${on?'ON':'OFF'}`,type:'Relay',source:'Web Controller · GPIO 17',result:'Success',relayState:on?'ON':'OFF'}}));}
+function showView(name){if(window.pawidinatorRole==='admin'&&name==='controls')name='overview';document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden-view'));$('view-'+name).classList.remove('hidden-view');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='logs')renderLogs();if(name==='analytics')setTimeout(()=>{window.analyticsCreated=true;initAnalyticsCharts();},30);window.scrollTo({top:0,behavior:'smooth'});}
 window.showView=showView;
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 /* Login is handled by the Firebase Authentication module below. */
@@ -234,7 +202,7 @@ $('logSearch').addEventListener('input',renderLogs);$('logType').addEventListene
 function csvEscape(v){return '"'+String(v).replace(/"/g,'""')+'"'}
 function exportCSV(){let rows=[['Timestamp','Event','Category','Source','Result','Duration (minutes)'],...logs.map(l=>[l.time,l.event,l.type,l.source,l.result,l.durationMinutes??''])];let csv='\uFEFF'+rows.map(r=>r.map(csvEscape).join(',')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=`pawidinator-activity-report-${new Date().toISOString().slice(0,10)}.csv`;a.click();URL.revokeObjectURL(url);}
 $('csvExport').onclick=exportCSV;$('logsCsv').onclick=exportCSV;$('pdfExport').onclick=()=>window.print();
-function initOverviewChart(){if(window.chartsCreated)return;window.chartsCreated=true;let labels=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],vals=[24,38,31,45,52,34,24];let base={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#a9bbcf',usePointStyle:true,font:{size:11}}}},scales:{x:{ticks:{color:'#8298b2'},grid:{color:'rgba(100,130,160,.10)'}},y:{ticks:{color:'#8298b2'},grid:{color:'rgba(100,130,160,.10)'},beginAtZero:true}}};new Chart($('overviewChart'),{type:'bar',data:{labels,datasets:[{label:'Operations',data:vals,backgroundColor:'rgba(6,182,212,.65)',borderRadius:6}]},options:base});}
+function initOverviewChart(){if(window.chartsCreated)return;window.chartsCreated=true;let labels=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],vals=[0,0,0,0,0,0,0];let base={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#a9bbcf',usePointStyle:true,font:{size:11}}}},scales:{x:{ticks:{color:'#8298b2'},grid:{color:'rgba(100,130,160,.10)'}},y:{ticks:{color:'#8298b2'},grid:{color:'rgba(100,130,160,.10)'},beginAtZero:true}}};new Chart($('overviewChart'),{type:'bar',data:{labels,datasets:[{label:'Operations',data:vals,backgroundColor:'rgba(6,182,212,.65)',borderRadius:6}]},options:base});}
 function getProductionStats(){
  const completed=logs.filter(l=>/production cycle completed|pawid panel produced/i.test(l.event));
  const failed=logs.filter(l=>/production cycle failed|cycle failed/i.test(l.event));
@@ -277,7 +245,7 @@ import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "htt
 import {getDatabase,ref,get,set,update,push,onValue,onDisconnect,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig={
- apiKey: "AIzaSyAre0zRkiUCGdvoyyZGd1yMRI0jl8HFslQ",
+ apiKey:"AIzaSyAre0zRkiUCGdvoyyZGd1yMRI0jl8HFslQ",
  authDomain:"pawidinator.firebaseapp.com",
  databaseURL:"https://pawidinator-default-rtdb.asia-southeast1.firebasedatabase.app",
  projectId:"pawidinator",
@@ -288,7 +256,8 @@ const firebaseConfig={
 };
 const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getDatabase(fb);
 const el=id=>document.getElementById(id);
-let userNow=null,profileNow=null,sessionKey=null,presenceWatch=null,adminWatches=[];
+let userNow=null,profileNow=null,sessionKey=null,presenceWatch=null,adminWatches=[],machineEvents=[];
+window.pawidinatorRole=null;
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dur=ms=>{if(!Number.isFinite(ms)||ms<0)return "—";let m=Math.floor(ms/60000),h=Math.floor(m/60);return h?`${h}h ${m%60}m`:`${m}m`;};
 
@@ -311,8 +280,24 @@ async function loadProfile(user){
  return {...p,role};
 }
 function stopAdminWatch(){adminWatches.forEach(fn=>fn());adminWatches=[];}
-function paintAdmin(users,presence,sessions){
+function paintAdmin(users,presence,sessions,events){
  const ids=Object.keys(users||{}),all=Object.entries(sessions||{}).flatMap(([uid,items])=>Object.entries(items||{}).map(([key,s])=>({uid,key,...s}))).sort((a,b)=>(b.signInAt||0)-(a.signInAt||0));
+ const ev=Object.entries(events||{}).map(([key,v])=>({key,...v})).sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
+ machineEvents=ev;
+ const countType=t=>ev.filter(x=>x.type===t).length;
+ const panels=ev.filter(x=>x.type==='Production'&&/production cycle completed/i.test(x.event||'')).length;
+ el("adminPanelsMade").textContent=panels;
+ el("adminServoActions").textContent=countType("Servo");
+ el("adminRelayActions").textContent=countType("Relay");
+ el("adminControllerActions").textContent=ev.length;
+ el("adminMachineRows").innerHTML=ev.slice(0,100).map(x=>`<tr><td class="mono text-[10px] whitespace-nowrap">${x.timestamp?new Date(x.timestamp).toLocaleString():"—"}</td><td>${safe(x.name||x.email||x.uid||"—")}<div class="muted text-[10px]">${safe(x.email||"")}</div></td><td>${safe(x.event||"—")}</td><td>${safe(x.type||"—")}</td><td>${safe(x.result||"—")}</td></tr>`).join("");
+ el("adminMachineEmpty").classList.toggle("hidden",ev.length>0);
+ // Admin overview and analytics are driven by the same cross-account event history.
+ logs=ev.map(x=>({time:x.timestamp?stamp(new Date(x.timestamp)):"",event:x.event||"",type:x.type||"System",source:x.source||"Controller",result:x.result||"Info",durationMinutes:x.durationMinutes||undefined}));
+ if(typeof renderRecent==="function")renderRecent();
+ if(typeof renderLogs==="function")renderLogs();
+ if(typeof refreshAnalytics==="function"&&window.analyticsCreated)refreshAnalytics();
+ const ops=ev.length;el("totalOps").textContent=ops;el("servoOps").textContent=countType("Servo");el("relayOps").textContent=countType("Relay");el("noticeOps").textContent=ev.filter(x=>x.result==="Warning").length;
  el("adminTotalUsers").textContent=ids.length;
  el("adminOnlineUsers").textContent=ids.filter(uid=>presence?.[uid]?.state==="online").length;
  el("adminActiveSessions").textContent=all.filter(s=>s.status==="active").length;
@@ -330,10 +315,11 @@ function paintAdmin(users,presence,sessions){
 }
 function startAdminWatch(){
  stopAdminWatch();if(profileNow?.role!=="admin")return;
- let u={},p={},s={};const draw=()=>paintAdmin(u,p,s);
+ let u={},p={},s={},m={};const draw=()=>paintAdmin(u,p,s,m);
  adminWatches.push(onValue(ref(db,"users"),x=>{u=x.val()||{};draw();}));
  adminWatches.push(onValue(ref(db,"presence"),x=>{p=x.val()||{};draw();}));
  adminWatches.push(onValue(ref(db,"sessions"),x=>{s=x.val()||{};draw();}));
+ adminWatches.push(onValue(ref(db,"machine_activity"),x=>{m=x.val()||{};draw();}));
 }
 async function startPresence(user,profile){
  const pRef=ref(db,`presence/${user.uid}`);
@@ -361,7 +347,10 @@ async function enter(user){
  el("loginScreen").classList.add("hidden-view");el("app").classList.remove("hidden-view");
  el("signedInName").textContent=profileNow.name||user.email||"User";
  el("signedInRole").textContent=profileNow.role.toUpperCase();
+ window.pawidinatorRole=profileNow.role;
  el("adminNav").classList.toggle("hidden",profileNow.role!=="admin");
+ document.querySelector('[data-view="controls"]').classList.toggle("hidden",profileNow.role==="admin");
+ if(profileNow.role==="admin"){showView("overview");}else{showView("overview");}
  await startPresence(user,profileNow);
  if(typeof renderRecent==="function")renderRecent();
  if(typeof renderLogs==="function")renderLogs();
@@ -380,6 +369,24 @@ el("signOut").addEventListener("click",async()=>{
  await signOut(auth);el("app").classList.add("hidden-view");el("loginScreen").classList.remove("hidden-view");
 });
 el("refreshAdmin").addEventListener("click",startAdminWatch);
+el("adminCsvExport").addEventListener("click",()=>{
+ const rows=[["Timestamp","Account","Email","Event","Category","Source","Result"],...machineEvents.map(x=>[x.timestamp?new Date(x.timestamp).toISOString():"",x.name||"",x.email||"",x.event||"",x.type||"",x.source||"",x.result||""])];
+ const csv="\\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="pawidinator-all-account-usage.csv";a.click();URL.revokeObjectURL(u);
+});
+el("adminPdfExport").addEventListener("click",()=>window.print());
+window.addEventListener("pawidinator:machine-action",async e=>{
+ if(!userNow||!profileNow||profileNow.role!=="operator")return;
+ try{await push(ref(db,"machine_activity"),{uid:userNow.uid,email:userNow.email||"",name:profileNow.name||userNow.email||"Operator",role:profileNow.role,event:e.detail.event,type:e.detail.type||"System",source:e.detail.source||"Web Controller",result:e.detail.result||"Success",details:e.detail,timestamp:Date.now()});}
+ catch(err){console.error("Could not save controller action:",err);alert("This action could not be saved to Firebase. Check your database rules and connection.");}
+});
+window.addEventListener("pawidinator:log",async e=>{
+ if(!userNow||!profileNow||profileNow.role!=="operator")return;
+ const d=e.detail||{};
+ if(!["Production","System"].includes(d.type||"System"))return;
+ try{await push(ref(db,"machine_activity"),{uid:userNow.uid,email:userNow.email||"",name:profileNow.name||userNow.email||"Operator",role:profileNow.role,event:d.event||"Controller event",type:d.type||"System",source:d.source||"Production workflow",result:d.result||"Info",timestamp:Date.now()});}
+ catch(err){console.error("Could not save workflow event:",err);}
+});
 // Controller workflow indicators; physical device control requires an active ESP32 connection.
 (()=>{
  const $=id=>document.getElementById(id);let state='idle',progress=0,elapsed=0,timer=null,sessionPanels=0;
