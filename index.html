@@ -26,13 +26,12 @@
     </div>
     <div class="mb-6"><span class="tag bg-amber-500/15 text-amber-300">PAWIDINATOR CONTROL SYSTEM</span><h1 class="text-2xl font-bold mt-3">Controller access</h1><p class="muted text-sm mt-2">Access the controller dashboard, machine controls, analytics, and operational reports.</p></div>
     <form id="loginForm" class="space-y-4">
-      <div><label class="block text-xs muted mb-2">Email address</label><input id="email" class="input w-full" type="email" value="operator@pawidinator.local" required></div>
-      <div><label class="block text-xs muted mb-2">Password</label><input id="password" class="input w-full" type="password" value="Pawid@2026" required></div>
+      <div><label class="block text-xs muted mb-2">Email address</label><input id="email" class="input w-full" type="email" autocomplete="username" placeholder="Registered account email" required></div>
+      <div><label class="block text-xs muted mb-2">Password</label><input id="password" class="input w-full" type="password" autocomplete="current-password" placeholder="Password" required></div>
       <p id="loginError" class="text-rose-300 text-xs hidden">Please check your email address and password.</p>
       <button class="btn primary w-full" type="submit">Sign in →</button>
     </form>
-    <div class="mt-5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-xs"><div class="muted mb-1">Controller access</div><div class="mono text-slate-200">operator@pawidinator.local</div><div class="mono text-slate-200">Pawid@2026</div></div>
-    <p class="muted text-[11px] mt-5 leading-relaxed">This controller preview currently operates independently of Firebase and the physical ESP32. Device authentication and command synchronization are the next integration steps.</p>
+    <p class="muted text-[11px] mt-5 leading-relaxed">Sign in with an account registered in PAWIDinator Firebase Authentication. Dashboard access is determined by the role assigned to your account.</p>
   </div>
 </div>
 
@@ -40,7 +39,7 @@
 <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-[#07111f]/90 backdrop-blur-xl">
  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
   <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 grid place-items-center text-cyan-300 text-xl">⌁</div><div><div class="font-bold tracking-tight">PAWIDinator <span class="text-cyan-300">Control Hub</span></div><div class="muted text-[10px] mono">DEVICE NODE / PAWID-264B1</div></div></div>
-  <div class="flex items-center gap-2"><span class="tag bg-amber-500/15 text-amber-300">OPERATIONAL OVERVIEW</span><button id="signOut" class="btn secondary !py-2">Sign out</button></div>
+  <div class="flex items-center gap-2"><div class="text-right hidden sm:block"><div id="signedInName" class="text-xs font-semibold"></div><div id="signedInRole" class="muted text-[10px]"></div></div><span class="tag bg-cyan-500/15 text-cyan-300">OPERATIONAL OVERVIEW</span><button id="signOut" class="btn secondary !py-2">Sign out</button></div>
  </div>
 </header>
 <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5">
@@ -54,13 +53,13 @@
      <button class="navbtn text-left" data-view="controls">◉ &nbsp; Device Controls</button>
      <button class="navbtn text-left" data-view="analytics">▥ &nbsp; Data Analytics</button>
      <button class="navbtn text-left" data-view="logs">≡ &nbsp; Activity Logs</button>
-     <button class="navbtn text-left" data-view="reports">⇩ &nbsp; Reports & Export</button>
+     <button class="navbtn text-left" data-view="reports">⇩ &nbsp; Reports & Export</button><button class="navbtn text-left hidden" id="adminNav" data-view="admin">♙ &nbsp; Admin Monitoring</button>
     </nav>
     <div class="hidden lg:block mt-6 p-3 rounded-xl bg-slate-950/70 border border-slate-800"><div class="muted text-[10px] uppercase tracking-widest">System status</div><div class="flex items-center gap-2 mt-2 text-xs"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Controller interface</div><div class="muted text-[10px] mt-2">Device connection: Not connected</div></div>
    </div>
   </aside>
   <main class="min-w-0 flex-1">
-   <div id="reportPrintTitle" class="print-only mb-5"><h1 class="text-2xl font-bold">PAWIDinator — Activity Report</h1><p>Generated from the controller presentation dataset</p></div>
+   <div id="reportPrintTitle" class="print-only mb-5"><h1 class="text-2xl font-bold">PAWIDinator — Activity Report</h1><p>Generated from PAWIDinator controller activity records</p></div>
    <section id="view-overview" class="view space-y-5">
     <div class="flex flex-wrap justify-between items-end gap-3"><div><div class="muted text-xs">WORKSPACE / OVERVIEW</div><h1 class="text-2xl sm:text-3xl font-bold mt-1">System overview</h1><p class="muted text-sm mt-1">A quick look at controller activity and device status.</p></div><div class="mono muted text-[10px]" id="clock"></div></div>
     <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
@@ -95,7 +94,14 @@
       <button id="relayToggle" class="btn success w-full">Turn relay ON</button>
      </div>
     </div>
-    <div class="notice-ribbon rounded-xl p-3 text-xs">Control actions update the controller interface and activity history. Physical device commands are not connected.</div>
+    <div class="panel p-5 sm:p-6 space-y-4">
+     <div class="flex flex-wrap justify-between items-start gap-3"><div><h2 class="font-bold text-lg">Production operation</h2><p class="muted text-xs mt-1">Run and monitor the pawid-making workflow from the control hub.</p></div><span id="cycleState" class="tag bg-slate-700 text-slate-300">IDLE</span></div>
+     <div class="grid sm:grid-cols-3 gap-3"><div class="rounded-xl bg-slate-950/60 p-4"><div class="muted text-[10px] uppercase">Current operation</div><div id="cycleStage" class="font-semibold mt-2">Standby</div></div><div class="rounded-xl bg-slate-950/60 p-4"><div class="muted text-[10px] uppercase">Cycle progress</div><div id="cyclePercent" class="font-semibold mt-2">0%</div><div class="w-full bg-slate-800 rounded-full h-2 mt-3 overflow-hidden"><div id="cycleProgress" class="h-2 rounded-full bg-cyan-400" style="width:0%"></div></div></div><div class="rounded-xl bg-slate-950/60 p-4"><div class="muted text-[10px] uppercase">Elapsed time</div><div id="cycleElapsed" class="font-semibold mt-2 mono">00:00</div></div></div>
+     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><button id="cycleStart" class="btn primary">▶ Start cycle</button><button id="cyclePause" class="btn secondary" disabled>Ⅱ Pause</button><button id="cycleResume" class="btn secondary" disabled>▶ Resume</button><button id="cycleStop" class="btn danger" disabled>■ Stop</button></div>
+     <div class="border-t border-slate-800 pt-4"><div class="flex flex-wrap justify-between gap-2"><div><h3 class="font-semibold text-sm">Machine process indicators</h3><p class="muted text-[10px] mt-1">Controller-side process estimates</p></div><span class="tag bg-cyan-500/10 text-cyan-300">PROCESS MONITOR</span></div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3"><div><div class="muted text-[10px]">Alignment</div><div id="telemetryAlign" class="font-semibold text-sm mt-1">Ready</div></div><div><div class="muted text-[10px]">Actuator phase</div><div id="telemetryActuator" class="font-semibold text-sm mt-1">Home</div></div><div><div class="muted text-[10px]">Stitching stage</div><div id="telemetryStitch" class="font-semibold text-sm mt-1">Standby</div></div><div><div class="muted text-[10px]">Panels this session</div><div id="telemetryPanels" class="font-semibold text-sm mt-1">0</div></div></div></div>
+     <p class="muted text-[10px] leading-relaxed">Process indicators reflect the current controller workflow. Device commands and physical sensor readings become available when the ESP32 connection is established.</p>
+    </div>
+    <div class="notice-ribbon rounded-xl p-3 text-xs">Device link: Pending ESP32 connection. Control commands currently update the operational interface only; physical outputs will respond after firmware and device communication are connected.</div>
    </section>
 
    <section id="view-analytics" class="view hidden-view space-y-5">
@@ -134,8 +140,26 @@
      <div class="panel p-5"><div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-300 grid place-items-center text-xl">▤</div><h2 class="font-bold mt-4">PDF report</h2><p class="muted text-xs mt-2 leading-relaxed">Open a print-ready report containing the activity summary and event history. Choose “Save as PDF” in your browser's print dialog.</p><button id="pdfExport" class="btn primary mt-5 w-full">Generate / Print PDF</button></div>
      <div class="panel p-5"><div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-300 grid place-items-center text-xl">▦</div><h2 class="font-bold mt-4">CSV data export</h2><p class="muted text-xs mt-2 leading-relaxed">Download a comma-separated file that can be opened in Microsoft Excel, Google Sheets or other spreadsheet applications.</p><button id="csvExport" class="btn success mt-5 w-full">Download CSV file</button></div>
     </div>
-    <div class="panel p-5"><h2 class="font-bold">Report contents</h2><div class="grid sm:grid-cols-2 gap-3 mt-4 text-xs"><div class="flex gap-2"><span class="text-emerald-300">✓</span> Operation totals and category summary</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Servo and relay activity history</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Date and time of recorded events</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Event source and result status</div></div><p class="muted text-[11px] mt-5 border-t border-slate-800 pt-4">Data note: This report uses an illustrative operating dataset and is not connected to live machine telemetry.</p></div>
+    <div class="panel p-5"><h2 class="font-bold">Report contents</h2><div class="grid sm:grid-cols-2 gap-3 mt-4 text-xs"><div class="flex gap-2"><span class="text-emerald-300">✓</span> Operation totals and category summary</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Servo and relay activity history</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Date and time of recorded events</div><div class="flex gap-2"><span class="text-emerald-300">✓</span> Event source and result status</div></div><p class="muted text-[11px] mt-5 border-t border-slate-800 pt-4">Report records include controller activity and the operating history available to this dashboard.</p></div>
    </section>
+
+<section id="view-admin" class="view hidden-view space-y-5">
+ <div><div class="muted text-xs">ADMINISTRATION / ACCOUNT MONITORING</div><h1 class="text-2xl sm:text-3xl font-bold mt-1">Account & usage monitoring</h1><p class="muted text-sm mt-1">Monitor registered accounts, current presence and recorded sessions.</p></div>
+ <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
+  <div class="stat"><div class="muted text-xs">Registered accounts</div><div class="text-3xl font-bold mt-2" id="adminTotalUsers">0</div></div>
+  <div class="stat"><div class="muted text-xs">Currently online</div><div class="text-3xl font-bold mt-2 text-emerald-300" id="adminOnlineUsers">0</div></div>
+  <div class="stat"><div class="muted text-xs">Active sessions</div><div class="text-3xl font-bold mt-2" id="adminActiveSessions">0</div></div>
+  <div class="stat"><div class="muted text-xs">Total sessions</div><div class="text-3xl font-bold mt-2" id="adminTotalSessions">0</div></div>
+ </div>
+ <div class="panel p-5"><div class="flex justify-between items-center gap-2"><div><h2 class="font-bold">Registered accounts</h2><p class="muted text-xs mt-1">Account profile and connection status.</p></div><button id="refreshAdmin" class="btn secondary no-print">↻ Refresh</button></div>
+  <div class="table-wrap mt-3"><table><thead><tr><th>Account</th><th>Role</th><th>Status</th><th>Last seen</th></tr></thead><tbody id="adminUsersRows"></tbody></table></div><p id="adminUsersEmpty" class="muted text-xs py-5 text-center hidden">No account profiles available.</p>
+ </div>
+ <div class="panel p-5"><h2 class="font-bold">Recent account sessions</h2><p class="muted text-xs mt-1">Sign-in and sign-out records.</p>
+  <div class="table-wrap mt-3"><table><thead><tr><th>Account UID</th><th>Signed in</th><th>Signed out</th><th>Duration</th><th>Status</th></tr></thead><tbody id="adminSessionsRows"></tbody></table></div><p id="adminSessionsEmpty" class="muted text-xs py-5 text-center hidden">No session records available.</p>
+ </div>
+ <p class="muted text-[11px]">Online status and session duration are based on this web controller's Firebase presence and session records. They do not independently verify physical machine activity.</p>
+</section>
+
    <footer class="muted text-[10px] text-center py-8">PAWIDinator Control Hub · Operational analytics · Device telemetry not connected</footer>
   </main>
  </div>
@@ -194,6 +218,7 @@ let logs=[
 
 const $=id=>document.getElementById(id);
 function addLog(event,type,source,result='Success'){logs.unshift({time:stamp(new Date()),event,type,source,result});renderLogs();renderRecent();if(window.analyticsCreated)refreshAnalytics();}
+window.addEventListener('pawidinator:log',e=>addLog(e.detail.event,e.detail.type||'System',e.detail.source||'Controller workflow',e.detail.result||'Success'));
 function resultPill(r){let c=r==='Success'?'bg-emerald-500/15 text-emerald-300':r==='Warning'?'bg-amber-500/15 text-amber-300':'bg-slate-700 text-slate-300';return `<span class="tag ${c}">${r}</span>`}
 function renderRecent(){ $('recentRows').innerHTML=logs.slice(0,5).map(l=>`<tr><td class="mono text-[10px]">${l.time}</td><td>${l.event}</td><td class="muted">${l.source}</td><td>${resultPill(l.result)}</td></tr>`).join('');}
 function renderLogs(){let q=($('logSearch')?.value||'').toLowerCase(),type=$('logType')?.value||'',result=$('logResult')?.value||'';let filtered=logs.filter(l=>(!q||[l.event,l.source,l.type,l.result,l.time].join(' ').toLowerCase().includes(q))&&(!type||l.type===type)&&(!result||l.result===result));$('logRows').innerHTML=filtered.map(l=>`<tr><td class="mono text-[10px] whitespace-nowrap">${l.time}</td><td>${l.event}</td><td>${l.type}</td><td class="muted">${l.source}</td><td>${resultPill(l.result)}</td></tr>`).join('');$('logCount').textContent=`(${filtered.length} records)`;$('emptyLogs').classList.toggle('hidden',filtered.length>0);}
@@ -202,8 +227,8 @@ function setRelay(on){relayOn=on;$('relayBig').textContent=on?'ON':'OFF';$('rela
 function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden-view'));$('view-'+name).classList.remove('hidden-view');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='logs')renderLogs();if(name==='analytics')setTimeout(()=>{window.analyticsCreated=true;initAnalyticsCharts();},30);window.scrollTo({top:0,behavior:'smooth'});}
 window.showView=showView;
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();if($('email').value===controllerEmail&&$('password').value===controllerPassword){$('loginScreen').classList.add('hidden-view');$('app').classList.remove('hidden-view');renderRecent();renderLogs();initCharts();}else{$('loginError').classList.remove('hidden');}});
-$('signOut').onclick=()=>{ $('app').classList.add('hidden-view');$('loginScreen').classList.remove('hidden-view');};
+/* Login is handled by the Firebase Authentication module below. */
+/* Sign-out is handled by the Firebase Authentication module below. */
 $('toggleServo').onclick=()=>setServo(!servoForward);$('forwardServo').onclick=()=>setServo(true);$('homeServo').onclick=()=>setServo(false);$('relayToggle').onclick=()=>setRelay(!relayOn);
 $('logSearch').addEventListener('input',renderLogs);$('logType').addEventListener('change',renderLogs);$('logResult').addEventListener('change',renderLogs);
 function csvEscape(v){return '"'+String(v).replace(/"/g,'""')+'"'}
@@ -245,5 +270,136 @@ function initCharts(){initOverviewChart();if(!$('view-analytics').classList.cont
 $('clock').textContent='LOCAL TIME · '+new Date().toLocaleString();
 setInterval(()=>$('clock').textContent='LOCAL TIME · '+new Date().toLocaleString(),30000);
 </script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getDatabase,ref,get,set,update,push,onValue,onDisconnect,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyAre0zRkiUCGdvoyyZGd1yMRI0jL8HFs1Q",
+ authDomain:"pawidinator.firebaseapp.com",
+ databaseURL:"https://pawidinator-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"pawidinator",
+ storageBucket:"pawidinator.firebasestorage.app",
+ messagingSenderId:"170900505226",
+ appId:"1:170900505226:web:4cb06ebf74896762a9e373",
+ measurementId:"G-PHSVFEL58L"
+};
+const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getDatabase(fb);
+const el=id=>document.getElementById(id);
+let userNow=null,profileNow=null,sessionKey=null,presenceWatch=null,adminWatches=[];
+const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dur=ms=>{if(!Number.isFinite(ms)||ms<0)return "—";let m=Math.floor(ms/60000),h=Math.floor(m/60);return h?`${h}h ${m%60}m`:`${m}m`;};
+
+const oldForm=el("loginForm"),freshForm=oldForm.cloneNode(true);
+oldForm.replaceWith(freshForm);
+freshForm.addEventListener("submit",async e=>{
+ e.preventDefault();el("loginError").classList.add("hidden");
+ const btn=freshForm.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent="Signing in…";
+ try{await signInWithEmailAndPassword(auth,el("email").value.trim(),el("password").value);}
+ catch(err){el("loginError").textContent=err.code==="auth/invalid-credential"?"Email or password is incorrect.":err.message;el("loginError").classList.remove("hidden");}
+ finally{btn.disabled=false;btn.textContent="Sign in →";}
+});
+
+async function loadProfile(user){
+ const snap=await get(ref(db,`users/${user.uid}`));
+ if(!snap.exists())throw new Error("No PAWIDinator profile is assigned to this account. Ask the administrator to add your UID under users.");
+ const p=snap.val(),role=String(p.role||"").toLowerCase();
+ if(!["admin","operator"].includes(role))throw new Error("This account does not have an authorized PAWIDinator role.");
+ if(String(p.status||"active").toLowerCase()!=="active")throw new Error("This account is inactive. Contact the administrator.");
+ return {...p,role};
+}
+function stopAdminWatch(){adminWatches.forEach(fn=>fn());adminWatches=[];}
+function paintAdmin(users,presence,sessions){
+ const ids=Object.keys(users||{}),all=Object.entries(sessions||{}).flatMap(([uid,items])=>Object.entries(items||{}).map(([key,s])=>({uid,key,...s}))).sort((a,b)=>(b.signInAt||0)-(a.signInAt||0));
+ el("adminTotalUsers").textContent=ids.length;
+ el("adminOnlineUsers").textContent=ids.filter(uid=>presence?.[uid]?.state==="online").length;
+ el("adminActiveSessions").textContent=all.filter(s=>s.status==="active").length;
+ el("adminTotalSessions").textContent=all.length;
+ el("adminUsersRows").innerHTML=ids.map(uid=>{
+  const u=users[uid]||{},p=presence?.[uid]||{};
+  return `<tr><td><b>${safe(u.name||u.email||uid)}</b><div class="muted text-[10px]">${safe(u.email||uid)}</div></td><td>${safe(u.role||"—")}</td><td>${p.state==="online"?'<span class="text-emerald-300">● Online</span>':'<span class="muted">● Offline</span>'}</td><td>${p.lastChanged?new Date(p.lastChanged).toLocaleString():"—"}</td></tr>`;
+ }).join("");
+ el("adminUsersEmpty").classList.toggle("hidden",ids.length>0);
+ el("adminSessionsRows").innerHTML=all.slice(0,40).map(s=>{
+  const start=typeof s.signInAt==="number"?s.signInAt:null,end=typeof s.signOutAt==="number"?s.signOutAt:null;
+  return `<tr><td class="mono text-[10px]">${safe(s.uid.slice(0,12))}…</td><td>${start?new Date(start).toLocaleString():"—"}</td><td>${end?new Date(end).toLocaleString():"—"}</td><td>${start?dur((end||Date.now())-start):"—"}</td><td>${s.status==="active"?'<span class="text-emerald-300">Active</span>':'<span class="muted">Ended</span>'}</td></tr>`;
+ }).join("");
+ el("adminSessionsEmpty").classList.toggle("hidden",all.length>0);
+}
+function startAdminWatch(){
+ stopAdminWatch();if(profileNow?.role!=="admin")return;
+ let u={},p={},s={};const draw=()=>paintAdmin(u,p,s);
+ adminWatches.push(onValue(ref(db,"users"),x=>{u=x.val()||{};draw();}));
+ adminWatches.push(onValue(ref(db,"presence"),x=>{p=x.val()||{};draw();}));
+ adminWatches.push(onValue(ref(db,"sessions"),x=>{s=x.val()||{};draw();}));
+}
+async function startPresence(user,profile){
+ const pRef=ref(db,`presence/${user.uid}`);
+ if(presenceWatch)presenceWatch();
+ presenceWatch=onValue(ref(db,".info/connected"),async snap=>{
+  if(snap.val()===true){
+   try{
+    await onDisconnect(pRef).set({state:"offline",lastChanged:serverTimestamp(),email:user.email||""});
+    await set(pRef,{state:"online",lastChanged:serverTimestamp(),email:user.email||"",name:profile.name||user.email||"",role:profile.role});
+   }catch(err){console.warn("Presence update:",err);}
+  }
+ });
+ sessionKey=push(ref(db,`sessions/${user.uid}`)).key;
+ await set(ref(db,`sessions/${user.uid}/${sessionKey}`),{email:user.email||"",name:profile.name||"",role:profile.role,signInAt:serverTimestamp(),signOutAt:null,status:"active"});
+}
+async function closePresence(){
+ if(!userNow)return;
+ try{
+  if(sessionKey)await update(ref(db,`sessions/${userNow.uid}/${sessionKey}`),{signOutAt:serverTimestamp(),status:"ended"});
+  await set(ref(db,`presence/${userNow.uid}`),{state:"offline",lastChanged:serverTimestamp(),email:userNow.email||"",name:profileNow?.name||"",role:profileNow?.role||""});
+ }catch(err){console.warn("Could not close session:",err);}
+}
+async function enter(user){
+ userNow=user;profileNow=await loadProfile(user);
+ el("loginScreen").classList.add("hidden-view");el("app").classList.remove("hidden-view");
+ el("signedInName").textContent=profileNow.name||user.email||"User";
+ el("signedInRole").textContent=profileNow.role.toUpperCase();
+ el("adminNav").classList.toggle("hidden",profileNow.role!=="admin");
+ await startPresence(user,profileNow);
+ if(typeof renderRecent==="function")renderRecent();
+ if(typeof renderLogs==="function")renderLogs();
+ if(typeof initCharts==="function")initCharts();
+ if(profileNow.role==="admin")startAdminWatch();
+ else stopAdminWatch();
+}
+onAuthStateChanged(auth,async user=>{
+ if(!user){userNow=null;profileNow=null;sessionKey=null;stopAdminWatch();return;}
+ if(userNow?.uid===user.uid)return;
+ try{await enter(user);}
+ catch(err){console.error(err);el("loginError").textContent=err.message;el("loginError").classList.remove("hidden");await signOut(auth);}
+});
+el("signOut").addEventListener("click",async()=>{
+ await closePresence();stopAdminWatch();if(presenceWatch)presenceWatch();sessionKey=null;
+ await signOut(auth);el("app").classList.add("hidden-view");el("loginScreen").classList.remove("hidden-view");
+});
+el("refreshAdmin").addEventListener("click",startAdminWatch);
+// Controller workflow indicators; physical device control requires an active ESP32 connection.
+(()=>{
+ const $=id=>document.getElementById(id);let state='idle',progress=0,elapsed=0,timer=null,sessionPanels=0;
+ const stages=[{at:0,name:'Leaf alignment',align:'Checking position',act:'Home',stitch:'Standby'},{at:20,name:'Clamping and securing',align:'Aligned',act:'Clamping',stitch:'Standby'},{at:42,name:'Folding operation',align:'Secured',act:'Folding',stitch:'Standby'},{at:66,name:'Stitching operation',align:'Secured',act:'Return stroke',stitch:'Stitching'},{at:88,name:'Panel release',align:'Complete',act:'Home',stitch:'Finishing'}];
+ const emit=(event,type='Production',result='Success')=>window.dispatchEvent(new CustomEvent('pawidinator:log',{detail:{event,type,result,source:'Production workflow'}}));
+ const paint=()=>{const running=state==='running',paused=state==='paused';$('cycleState').textContent=state.toUpperCase();$('cycleState').className='tag '+(running?'bg-emerald-500/15 text-emerald-300':paused?'bg-amber-500/15 text-amber-300':'bg-slate-700 text-slate-300');$('cyclePercent').textContent=Math.floor(progress)+'%';$('cycleProgress').style.width=progress+'%';$('cycleElapsed').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');$('cycleStart').disabled=running||paused;$('cyclePause').disabled=!running;$('cycleResume').disabled=!paused;$('cycleStop').disabled=state==='idle';const st=[...stages].reverse().find(x=>progress>=x.at)||stages[0];$('cycleStage').textContent=state==='idle'?'Standby':state==='paused'?'Paused · '+st.name:st.name;$('telemetryAlign').textContent=state==='idle'?'Ready':st.align;$('telemetryActuator').textContent=state==='idle'?'Home':st.act;$('telemetryStitch').textContent=state==='idle'?'Standby':st.stitch;$('telemetryPanels').textContent=sessionPanels;};
+ const stopTimer=()=>{if(timer){clearInterval(timer);timer=null;}};
+ const tick=()=>{elapsed++;progress=Math.min(100,progress+2);paint();if(progress>=100){stopTimer();state='idle';sessionPanels++;$('telemetryPanels').textContent=sessionPanels;emit('Production cycle completed · Pawid panel workflow','Production','Success');emit('Production cycle ended · workflow returned to standby','System','Info');paint();}};
+ $('cycleStart').addEventListener('click',()=>{if(state==='running'||state==='paused')return;progress=0;elapsed=0;state='running';emit('Production cycle started','Production');paint();timer=setInterval(tick,1000);});
+ $('cyclePause').addEventListener('click',()=>{if(state!=='running')return;stopTimer();state='paused';emit('Production cycle paused','System','Info');paint();});
+ $('cycleResume').addEventListener('click',()=>{if(state!=='paused')return;state='running';emit('Production cycle resumed','System','Info');paint();timer=setInterval(tick,1000);});
+ $('cycleStop').addEventListener('click',()=>{if(state==='idle')return;stopTimer();state='idle';progress=0;elapsed=0;emit('Production cycle stopped by operator','System','Warning');paint();});
+ paint();
+})();
+
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>{
+ if(b.dataset.view==="admin"&&profileNow?.role!=="admin")return;
+ if(b.dataset.view==="admin")startAdminWatch();
+}));
+</script>
+
 </body>
 </html>
